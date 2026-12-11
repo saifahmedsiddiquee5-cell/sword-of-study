@@ -69,6 +69,17 @@ img { display: block; max-width: 100%; }
   border: 0;
 }
 
+.privacy-content {
+  width: min(820px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+.privacy-content section + section { margin-top: 32px; }
+.privacy-content h2 { margin: 0 0 10px; color: var(--navy); font-size: 1.2rem; }
+.privacy-content p, .privacy-content li { color: var(--muted); }
+.privacy-content a { color: var(--brick-dark); }
+
 .section-wrap {
   width: min(1160px, calc(100% - 64px));
   margin-inline: auto;

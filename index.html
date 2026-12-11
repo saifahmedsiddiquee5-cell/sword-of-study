@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="application-name" content="Sword Of Study" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sword Of Study" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+  <meta name="description" content="A warm, practical study companion for HSC students: encouragement, daily study habits, a local checklist, and syllabus progress." />
+  <title>Study, Steadily — HSC Student Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-page" id="top">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Study, Steadily home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span class="brand-copy"><strong>Study, Steadily</strong><small>HSC student companion</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#planner">Today’s plan</a>
+        <a href="study-session.html">Study session</a>
+        <a href="subjects.html">Chapter checklist</a>
+        <a href="dino-race.html">Dino race</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="inspiration-section section-wrap" aria-labelledby="inspiration-heading">
+      <div class="inspiration-card">
+        <div class="inspiration-topline">
+          <div class="inspiration-label"><span aria-hidden="true">✳</span> A NOTE FOR TODAY</div>
+          <span class="quote-number-pill" id="quoteNumber">#001</span>
+        </div>
+        <div class="inspiration-content">
+          <div>
+            <p class="quote-theme-pill" id="quoteTheme">🎯 Start Before You Feel Ready</p>
+            <h2 id="inspiration-heading" class="sr-only">Daily inspiration</h2>
+            <blockquote id="heroQuoteText" class="quote-hero-text" aria-live="polite" aria-atomic="true">“You do not need to feel ready to begin; beginning is how readiness grows.”</blockquote>
+            <p class="quote-source-note">Original study reflections, written for this companion.</p>
+          </div>
+          <button class="button button-light quote-refresh-btn" id="newQuoteBtn" type="button">
+            <span aria-hidden="true">↻</span> New message
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner-section section-wrap" id="planner" aria-labelledby="planner-heading">
+      <div class="section-heading-row planner-heading-row">
+        <div>
+          <p class="eyebrow">YOUR NEXT FEW STEPS</p>
+          <h2 id="planner-heading">Make a plan for <em>today.</em></h2>
+        </div>
+        <p class="section-intro">Choose a subject and chapter, then tap the kind of work you want to do. Your list stays in this browser; no account needed.</p>
+      </div>
+
+      <div class="planner-card">
+        <div class="todo-header">
+          <div class="todo-title-wrap">
+            <span class="planner-kicker"><span aria-hidden="true">✳</span> DAILY STUDY CHECKLIST</span>
+            <span class="todo-counter" id="todoCounter">0 of 0 completed</span>
+          </div>
+          <button class="btn-clear-done" id="clearCompletedBtn" type="button">Clear completed</button>
+        </div>
+
+        <div class="todo-six-form">
+          <div class="todo-six-grid">
+            <div class="todo-col">
+              <label class="todo-col-label" for="todoSubjectSelect"><span>01</span> Subject</label>
+              <select id="todoSubjectSelect" class="todo-col-select" required>
+                <option value="" disabled selected>Select a subject</option>
+              </select>
+            </div>
+            <div class="todo-col">
+              <label class="todo-col-label" for="todoChapterSelect"><span>02</span> Chapter</label>
+              <select id="todoChapterSelect" class="todo-col-select" required disabled>
+                <option value="" disabled selected>Select a chapter</option>
+              </select>
+            </div>
+            <div class="todo-col">
+              <span class="todo-col-label"><span>03</span> Academic class</span>
+              <button type="button" class="stage-action-btn" data-type="Academic Class" data-icon="🎓"><span class="btn-stage-icon" aria-hidden="true">▤</span><span class="btn-stage-label">Academic class</span><span class="btn-stage-plus">＋ Add</span></button>
+            </div>
+            <div class="todo-col">
+              <span class="todo-col-label"><span>04</span> Practice</span>
+              <button type="button" class="stage-action-btn" data-type="Practice" data-icon="✍️"><span class="btn-stage-icon" aria-hidden="true">✎</span><span class="btn-stage-label">Practice</span><span class="btn-stage-plus">＋ Add</span></button>
+            </div>
+            <div class="todo-col">
+              <span class="todo-col-label"><span>05</span> MCQ</span>
+              <button type="button" class="stage-action-btn" data-type="MCQ" data-icon="📝"><span class="btn-stage-icon" aria-hidden="true">☷</span><span class="btn-stage-label">MCQ</span><span class="btn-stage-plus">＋ Add</span></button>
+            </div>
+            <div class="todo-col">
+              <span class="todo-col-label"><span>06</span> Admission</span>
+              <button type="button" class="stage-action-btn" data-type="Admission" data-icon="🎯"><span class="btn-stage-icon" aria-hidden="true">◎</span><span class="btn-stage-label">Admission</span><span class="btn-stage-plus">＋ Add</span></button>
+            </div>
+          </div>
+          <p class="todo-guide-text" id="todoGuideText" aria-live="polite">Choose a <strong>subject</strong> and <strong>chapter</strong>, then tap a study step to add it to your list.</p>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-label="Today’s study tasks" aria-live="polite"></ul>
+        <p class="empty-msg" id="todoEmptyMsg">Your list is clear. Choose a subject and chapter above to add a first step.</p>
+      </div>
+
+      <section class="overview-card" aria-labelledby="overview-heading">
+        <div class="overview-heading-row">
+          <div>
+            <p class="eyebrow">A LITTLE PROGRESS ADDS UP</p>
+            <h3 id="overview-heading">Your syllabus at a glance</h3>
+          </div>
+          <a class="text-link" href="subjects.html">Open full checklist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="subject-progress-list" id="subjectOverviewList"></div>
+      </section>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-wrap section-wrap">
+        <div class="closing-copy">
+          <p class="eyebrow eyebrow-light">A REMINDER FOR THE LONG ROAD</p>
+          <h2>You don’t have to do it <em>alone.</em></h2>
+          <p>Keep going at a human pace. Share what helps, ask for support when you need it, and make room to celebrate the small wins along the way.</p>
+          <a class="button button-light" href="#planner">Choose your next step <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="closing-photo visual-photo">
+          <div class="image-fallback" aria-hidden="true"><span>Every path begins with one step.</span></div>
+          <img src="assets/buet_gate.jpg" alt="A university campus entrance in Dhaka, shown as an image of the futures students may work toward." width="263" height="147" loading="lazy" />
+          <figcaption>Campus imagery for inspiration</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner section-wrap">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-copy"><strong>Study, Steadily</strong><small>One day at a time</small></span></a>
+      <p>An independent study companion. Campus images are used for inspiration; no institutional affiliation or endorsement is claimed.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

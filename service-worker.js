@@ -2,6 +2,7 @@ const CACHE_NAME = "sword-of-study-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./subjects.html",
   "./study-session.html",
   "./dino-race.html",

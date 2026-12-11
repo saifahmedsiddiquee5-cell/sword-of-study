@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="application-name" content="Sword Of Study" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sword Of Study" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+  <meta name="description" content="A quick dinosaur race. Jump over cacti, beat your rival, and try to set a new best time." />
+  <title>Dino Dash — Study, Steadily</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dino-page" id="top">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Study, Steadily home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span class="brand-copy"><strong>Study, Steadily</strong><small>HSC student companion</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#planner">Today’s plan</a>
+        <a href="study-session.html">Study session</a>
+        <a href="subjects.html">Chapter checklist</a>
+        <a class="active" href="dino-race.html" aria-current="page">Dino race</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-hero dino-hero">
+      <div class="page-hero-inner">
+        <p class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Dino race</p>
+        <h1>Ready, set, <em>roar!</em></h1>
+        <p>Race a speedy little dino across the desert. Jump over the cacti and reach the finish first.</p>
+      </div>
+    </header>
+
+    <div class="dino-main">
+      <section class="race-card" aria-labelledby="race-heading">
+        <div class="race-card-head">
+          <div>
+            <p class="eyebrow">A TINY BREAK, A BIG RACE</p>
+            <h2 id="race-heading">Dino Dash</h2>
+          </div>
+          <div class="race-metrics">
+            <div class="race-metric" aria-label="Current race time">
+              <span>RACE TIME</span>
+              <strong id="raceTimer">0:00.00</strong>
+            </div>
+            <div class="race-metric race-best" aria-label="Your best finish time">
+              <span>PERSONAL BEST</span>
+              <strong id="bestTime">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="race-scoreboard" aria-label="Race progress">
+          <div class="racer-score racer-player">
+            <span class="racer-dot" aria-hidden="true"></span>
+            <div class="racer-score-copy">
+              <div><strong>You</strong><span id="playerProgressLabel">0%</span></div>
+              <div class="race-progress-track"><span id="playerProgressBar"></span></div>
+            </div>
+          </div>
+          <div class="race-score-divider" aria-hidden="true">VS</div>
+          <div class="racer-score racer-rival">
+            <span class="racer-dot" aria-hidden="true"></span>
+            <div class="racer-score-copy">
+              <div><strong>Rex</strong><span id="rivalProgressLabel">0%</span></div>
+              <div class="race-progress-track"><span id="rivalProgressBar"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="race-stage" id="raceStage">
+          <canvas id="raceCanvas" width="960" height="400" role="img" aria-label="A two-lane dinosaur race track. Your green dinosaur races a red rival toward the finish line while cacti block the lanes."></canvas>
+          <div class="race-overlay" id="raceOverlay">
+            <span class="race-overlay-mark" aria-hidden="true">🦖</span>
+            <p class="race-overlay-kicker" id="overlayKicker">THE STARTING LINE</p>
+            <h3 id="overlayTitle">Can you beat Rex?</h3>
+            <p id="overlayCopy">Jump over every cactus and race to the finish.</p>
+            <button class="button button-dark" id="raceStartBtn" type="button">Start race</button>
+          </div>
+        </div>
+
+        <div class="race-controls">
+          <p id="raceStatus" role="status" aria-live="polite">Ready when you are. Use Space, ↑, or tap jump.</p>
+          <button class="race-jump-btn" id="jumpBtn" type="button" aria-label="Jump over a cactus">
+            <span aria-hidden="true">↑</span> Jump
+          </button>
+        </div>
+      </section>
+
+      <aside class="race-help" aria-labelledby="race-help-heading">
+        <p class="eyebrow">HOW TO PLAY</p>
+        <h2 id="race-help-heading">Keep those little legs moving.</h2>
+        <ol>
+          <li><span>01</span><p>Start the race when you’re ready.</p></li>
+          <li><span>02</span><p>Press <kbd>Space</kbd> or <kbd>↑</kbd> to jump over cacti.</p></li>
+          <li><span>03</span><p>Beat Rex to the finish line. Your best time saves on this device.</p></li>
+        </ol>
+        <p class="race-help-note"><span aria-hidden="true">✳</span> On a phone? Tap the jump button.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner section-wrap">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-copy"><strong>Study, Steadily</strong><small>One day at a time</small></span></a>
+      <p>A little play can be a nice reset between study sessions.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="dino-race.js" defer></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

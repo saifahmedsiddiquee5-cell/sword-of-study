@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="application-name" content="Sword Of Study" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sword Of Study" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+  <meta name="description" content="A chapter-by-chapter HSC syllabus checklist with locally saved progress." />
+  <title>Chapter Checklist — Study, Steadily</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="subjects-page" id="top">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Study, Steadily home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span class="brand-copy"><strong>Study, Steadily</strong><small>HSC student companion</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#planner">Today’s plan</a>
+        <a href="study-session.html">Study session</a>
+        <a class="active" href="subjects.html" aria-current="page">Chapter checklist</a>
+        <a href="dino-race.html">Dino race</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-hero">
+      <div class="page-hero-inner">
+        <p class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Chapter checklist</p>
+        <h1>Your syllabus, one chapter at a <em>time.</em></h1>
+        <p>Mark chapters as you work through them. Your progress is saved in this browser, so you can pick up where you left off without creating an account.</p>
+      </div>
+    </header>
+
+    <div class="checklist-main">
+      <section class="toolbar-card" aria-label="Checklist filters and controls">
+        <div class="toolbar-row">
+          <div class="filter-pills" role="group" aria-label="Filter subjects">
+            <button class="filter-btn active" type="button" data-group="science" aria-pressed="true">Science subjects <span aria-hidden="true">·</span> 8</button>
+            <button class="filter-btn" type="button" data-group="compulsory" aria-pressed="false">Compulsory subjects <span aria-hidden="true">·</span> 5</button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn-secondary" id="expandAllBtn" type="button">Expand all</button>
+            <button class="btn-secondary" id="collapseAllBtn" type="button">Collapse all</button>
+          </div>
+        </div>
+        <div class="summary-row">
+          <span class="summary-pill" id="topSummaryPill" role="status" aria-live="polite">0 of 75 Science Chapters Completed (0%)</span>
+          <p class="summary-copy">Private to this browser · No account needed</p>
+        </div>
+      </section>
+
+      <div id="subjectsContainer" aria-label="Subjects and chapters"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner section-wrap">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-copy"><strong>Study, Steadily</strong><small>One day at a time</small></span></a>
+      <p>An independent study companion. Campus images are used for inspiration; no institutional affiliation or endorsement is claimed.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

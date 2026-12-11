@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="application-name" content="Sword Of Study" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sword Of Study" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+  <meta name="description" content="A simple focus timer to help HSC students begin a study session at their own pace." />
+  <title>Study Session — Study, Steadily</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="session-page" id="top">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Study, Steadily home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span class="brand-copy"><strong>Study, Steadily</strong><small>HSC student companion</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#planner">Today’s plan</a>
+        <a class="active" href="study-session.html" aria-current="page">Study session</a>
+        <a href="subjects.html">Chapter checklist</a>
+        <a href="dino-race.html">Dino race</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="page-hero">
+      <div class="page-hero-inner">
+        <p class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Study session</p>
+        <h1>Make room for a <em>focused session.</em></h1>
+        <p>Choose one task and a time block that feels manageable. Start where you are and give this session your attention.</p>
+      </div>
+    </header>
+
+    <div class="session-main">
+      <section class="session-card" aria-labelledby="session-heading">
+        <div class="session-card-heading">
+          <p class="eyebrow">A QUIET BLOCK OF FOCUS</p>
+          <h2 id="session-heading">Your study session</h2>
+          <p>Pick a length, then begin when you’re ready.</p>
+        </div>
+
+        <div class="session-durations" role="group" aria-label="Choose session length">
+          <button class="session-duration" type="button" data-minutes="90" aria-pressed="false">90 minutes</button>
+          <button class="session-duration active" type="button" data-minutes="25" aria-pressed="true">25 minutes</button>
+          <button class="session-duration" type="button" data-minutes="45" aria-pressed="false">45 minutes</button>
+        </div>
+
+        <div class="session-timer" id="sessionTimer" role="timer" aria-label="25 minutes and 00 seconds remaining">25:00</div>
+        <p class="session-status" id="sessionStatus" role="status" aria-live="polite">Ready when you are.</p>
+
+        <div class="session-controls">
+          <button class="button button-dark" id="sessionStartBtn" type="button">Start session</button>
+          <button class="button button-light" id="sessionPauseBtn" type="button" disabled>Pause</button>
+          <button class="session-reset-btn" id="sessionResetBtn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <aside class="session-note" aria-labelledby="session-note-heading">
+        <p class="eyebrow">ONE THING AT A TIME</p>
+        <h2 id="session-note-heading">Before you begin</h2>
+        <section class="session-selected-tasks" aria-labelledby="session-tasks-heading">
+          <div class="session-selected-heading">
+            <h3 id="session-tasks-heading">Tasks from Today’s plan</h3>
+            <a href="index.html#planner">Edit plan <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="session-task-list" id="sessionTaskList" aria-label="Tasks added to Today’s plan" aria-live="polite"></ul>
+          <p class="session-task-empty" id="sessionTaskEmpty">Tasks you add to Today’s plan will appear here.</p>
+        </section>
+        <ul>
+          <li>Choose one task from <a href="index.html#planner">Today’s plan</a>.</li>
+          <li>Keep the notes and materials you need within reach.</li>
+          <li>When the timer ends, take a short break before your next block.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner section-wrap">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-copy"><strong>Study, Steadily</strong><small>One day at a time</small></span></a>
+      <p>An independent study companion. Campus images are used for inspiration; no institutional affiliation or endorsement is claimed.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="session.js" defer></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>
